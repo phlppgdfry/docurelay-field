@@ -11,6 +11,11 @@ updates:
     ignore:
       - dependency-name: "Microsoft.Maui.*"
         update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      # Major versions of .NET packages follow the SDK (e.g. 11.x packages need .NET 11),
+      # and some majors break constraints (Microsoft.OpenApi 3.x vs AspNetCore.OpenApi 10).
+      # Take those in a deliberate SDK upgrade. Security updates still come through.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       dotnet:
         patterns: ["*"]
